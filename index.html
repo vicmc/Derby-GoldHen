@@ -7,171 +7,153 @@
 <title>DERBY GAME CENTER</title>
 
 <style>
-* { box-sizing:border-box; }
+* {
+    box-sizing: border-box;
+}
 
-html,body {
-    margin:0;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    background:#05080c;
-    color:white;
-    font-family:Arial,sans-serif;
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #05080c;
+    color: white;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
 }
 
 .app {
-    width:100%;
-    max-width:800px;
-    height:100%;
-    max-height:600px;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    text-align:center;
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    max-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
 }
 
-header { padding-top:20px; }
+header {
+    padding-top: 20px;
+}
 
 .logo {
-    color:#00aaff;
-    font-size:40px;
-    font-weight:900;
-    letter-spacing:5px;
+    color: #00aaff;
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 5px;
 }
 
 .subtitle {
-    color:#8294a5;
-    font-size:11px;
-    letter-spacing:4px;
-    margin-top:7px;
-}
-
-.status {
-    background:#101923;
-    border:1px solid #18364a;
-    border-radius:12px;
-    padding:18px;
-}
-
-.label {
-    color:#8294a5;
-    font-size:11px;
-    letter-spacing:2px;
-    margin-bottom:10px;
-}
-
-.firmware {
-    font-size:27px;
-    font-weight:bold;
-    color:#35c5ff;
-}
-
-.host {
-    color:#8294a5;
-    font-size:12px;
-    margin-top:8px;
+    color: #8294a5;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 7px;
 }
 
 .goldhen {
-    width:100%;
-    min-height:125px;
-    background:#102333;
-    border:2px solid #00aaff;
-    border-radius:14px;
-    color:#35c5ff;
-    font-size:36px;
-    font-weight:900;
-    letter-spacing:3px;
-    cursor:pointer;
+    width: 100%;
+    min-height: 150px;
+    background: #102333;
+    border: 2px solid #00aaff;
+    border-radius: 14px;
+    color: #35c5ff;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    cursor: pointer;
 }
 
 .goldhen small {
-    display:block;
-    font-size:11px;
-    color:#8294a5;
-    margin-top:10px;
-    letter-spacing:2px;
+    display: block;
+    font-size: 11px;
+    color: #8294a5;
+    margin-top: 12px;
+    letter-spacing: 2px;
 }
 
-.goldhen:focus,
-.goldhen:active {
-    outline:3px solid white;
-    outline-offset:3px;
+.goldhen:focus {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
 .settings {
-    background:#101923;
-    border:1px solid #18364a;
-    border-radius:12px;
-    padding:18px;
-    text-align:left;
+    background: #101923;
+    border: 1px solid #18364a;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: left;
 }
 
 .check {
-    display:flex;
-    align-items:center;
-    gap:14px;
-    font-weight:bold;
-    font-size:15px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
 }
 
 .check input {
-    width:24px;
-    height:24px;
-    accent-color:#00aaff;
+    width: 25px;
+    height: 25px;
+    accent-color: #00aaff;
 }
 
 .description {
-    margin:8px 0 0 38px;
-    color:#8294a5;
-    font-size:11px;
+    margin: 9px 0 0 39px;
+    color: #8294a5;
+    font-size: 11px;
 }
 
 footer {
-    color:#526575;
-    font-size:10px;
-    letter-spacing:2px;
-    padding-bottom:10px;
+    color: #526575;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding-bottom: 10px;
 }
 
 #notice {
-    position:fixed;
-    bottom:20px;
-    left:50%;
-    transform:translateX(-50%);
-    background:#102b3c;
-    border:1px solid #00aaff;
-    border-radius:8px;
-    padding:12px 20px;
-    font-size:13px;
-    opacity:0;
-    pointer-events:none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #102b3c;
+    border: 1px solid #00aaff;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
 }
 
-#notice.show { opacity:1; }
+#notice.show {
+    opacity: 1;
+}
+
+@media(max-width:600px) {
+    .goldhen {
+        min-height: 120px;
+    }
+}
 </style>
 </head>
 
 <body>
+
 <main class="app">
 
 <header>
     <div class="logo">DERBY</div>
     <div class="subtitle">GAME CENTER</div>
 </header>
-
-<section class="status">
-    <div class="label">CONSOLE FIRMWARE</div>
-    <div class="firmware" id="firmware">DETECTING...</div>
-    <div class="host" id="host">Checking compatibility</div>
-</section>
 
 <section>
     <button class="goldhen" id="launch">
@@ -182,15 +164,19 @@ footer {
 
 <section class="settings">
     <label class="check">
-        <input type="checkbox" id="auto">
+        <input type="checkbox" id="autoLaunch">
         AUTO LAUNCH GOLDHEN
     </label>
+
     <div class="description">
-        Automatically open the matching host when DERBY starts.
+        Automatically open the GoldHEN host when DERBY starts.
     </div>
 </section>
 
-<footer>DERBY GAME CENTER</footer>
+<footer>
+    DERBY GAME CENTER
+</footer>
+
 </main>
 
 <div id="notice"></div>
@@ -198,83 +184,17 @@ footer {
 <script>
 "use strict";
 
-/*
- * Firmware router for the PSX8 host layout.
- * This only routes to existing host pages.
- * It does not contain exploit code or payload binaries.
- */
+const GOLDHEN_HOST =
+    "https://vicmc.github.io/DerbyGoldHen/";
 
-const HOST_ROOT =
-"https://psx8.github.io/";
-
-const routes = [
-    {
-        min:5.05,
-        max:5.05,
-        path:"505/index.html",
-        name:"GoldHEN 5.05"
-    },
-    {
-        min:6.72,
-        max:6.72,
-        path:"672/index.html",
-        name:"GoldHEN 6.72"
-    },
-    {
-        min:7.00,
-        max:8.52,
-        path:"700/version-selector.html",
-        name:"GoldHEN 7.xx - 8.52"
-    },
-    {
-        min:9.00,
-        max:9.60,
-        path:"900/version-selector.html",
-        name:"GoldHEN 9.xx"
-    },
-    {
-        min:6.00,
-        max:11.02,
-        path:"css/version-selector.html",
-        name:"GoldHEN CSSFontFace host"
-    },
-    {
-        min:11.00,
-        max:13.00,
-        path:"1300/index.html",
-        name:"GoldHEN 11.xx - 13.00"
-    },
-    {
-        min:13.02,
-        max:13.52,
-        path:"1352/index.html",
-        name:"GoldHEN 13.02 - 13.52"
-    },
-    {
-        min:14.00,
-        max:14.02,
-        path:"1400/index.html",
-        name:"GoldHEN 14.xx"
-    }
-];
-
-const firmwareElement =
-document.getElementById("firmware");
-
-const hostElement =
-document.getElementById("host");
+const autoLaunch =
+    document.getElementById("autoLaunch");
 
 const launchButton =
-document.getElementById("launch");
-
-const autoCheckbox =
-document.getElementById("auto");
+    document.getElementById("launch");
 
 const notice =
-document.getElementById("notice");
-
-let detectedFirmware = null;
-let selectedRoute = null;
+    document.getElementById("notice");
 
 function notify(message) {
     notice.textContent = message;
@@ -282,96 +202,40 @@ function notify(message) {
 
     setTimeout(() => {
         notice.classList.remove("show");
-    },2500);
-}
-
-/*
- * PS4 browser user agent commonly exposes
- * its system version as a Version/... token.
- */
-
-function detectFirmware() {
-    const ua = navigator.userAgent;
-
-    const match = ua.match(
-        /PlayStation 4[^]*?Version\/(\d+\.\d+)/
-    );
-
-    if (!match) {
-        firmwareElement.textContent = "UNKNOWN";
-        hostElement.textContent =
-            "Open DERBY in the PS4 browser";
-        launchButton.disabled = true;
-        launchButton.style.opacity = "0.5";
-        return false;
-    }
-
-    detectedFirmware = parseFloat(match[1]);
-
-    firmwareElement.textContent =
-        detectedFirmware.toFixed(2);
-
-    selectedRoute = routes.find(route =>
-        detectedFirmware >= route.min &&
-        detectedFirmware <= route.max
-    );
-
-    if (!selectedRoute) {
-        hostElement.textContent =
-            "Firmware not supported by this router";
-
-        launchButton.disabled = true;
-        launchButton.style.opacity = "0.5";
-        return false;
-    }
-
-    hostElement.textContent =
-        selectedRoute.name;
-
-    launchButton.disabled = false;
-    launchButton.style.opacity = "1";
-
-    return true;
+    }, 2200);
 }
 
 function launchGoldHEN() {
-    if (!selectedRoute) {
-        notify("No compatible host found");
-        return;
-    }
-
-    const destination =
-        HOST_ROOT + selectedRoute.path;
-
-    window.location.href = destination;
+    window.location.href = GOLDHEN_HOST;
 }
 
-autoCheckbox.checked =
-    localStorage.getItem("derby_auto") === "true";
+// Restore saved preference
+autoLaunch.checked =
+    localStorage.getItem("derby_auto_launch") === "true";
 
-autoCheckbox.addEventListener("change", () => {
+// Save checkbox setting
+autoLaunch.addEventListener("change", () => {
     localStorage.setItem(
-        "derby_auto",
-        autoCheckbox.checked
+        "derby_auto_launch",
+        autoLaunch.checked
     );
 
     notify(
-        autoCheckbox.checked
-        ? "Auto launch enabled"
-        : "Auto launch disabled"
+        autoLaunch.checked
+            ? "Auto launch enabled"
+            : "Auto launch disabled"
     );
 });
 
-launchButton.addEventListener(
-    "click",
-    launchGoldHEN
-);
+// Manual launch
+launchButton.addEventListener("click", launchGoldHEN);
 
-const compatible = detectFirmware();
-
-if (compatible && autoCheckbox.checked) {
-    setTimeout(launchGoldHEN,1500);
-}
+// Automatic launch
+window.addEventListener("load", () => {
+    if (autoLaunch.checked) {
+        setTimeout(launchGoldHEN, 1200);
+    }
+});
 </script>
 
 </body>
