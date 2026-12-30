@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-
 <title>DERBY GAME CENTER</title>
 
 <style>
@@ -13,52 +12,78 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
+  width: 100%;
+  height: 100%;
   margin: 0;
+  overflow: hidden;
   background: #000;
   color: #fff;
   font-family: Arial, sans-serif;
-  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .container {
   width: 100%;
-  max-width: 1000px;
-  margin: auto;
-  padding: 25px 18px;
+  height: 100%;
+  max-width: 1250px;
+  max-height: 850px;
+  padding: 3vh 4vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 header {
   text-align: center;
-  padding: 35px 10px;
+  padding: 10px;
   border-bottom: 1px solid #073d65;
 }
 
 .logo {
   color: #00aaff;
-  font-size: 32px;
+  font-size: clamp(26px, 4vw, 44px);
   font-weight: 900;
-  letter-spacing: 3px;
-  text-shadow: 0 0 15px #008cff;
+  letter-spacing: 5px;
+  text-shadow: 0 0 18px #008cff;
 }
 
 .tagline {
-  color: #777;
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-top: 10px;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 7px;
 }
 
 .section-title {
   color: #00aaff;
-  font-size: 14px;
-  letter-spacing: 2px;
-  margin: 20px 0 18px;
+  font-size: clamp(11px, 1.3vw, 15px);
+  letter-spacing: 3px;
+  margin: 12px 0;
+}
+
+.panel {
+  background: #080d13;
+  border: 1px solid #064b79;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.relaunch {
+  background: #001c30;
+  color: #00c8ff;
+  border: 1px solid #00aaff;
+  box-shadow: 0 0 12px #003b65;
 }
 
 .version-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
 }
 
@@ -66,28 +91,23 @@ header {
   background: #080d13;
   border: 1px solid #064b79;
   border-radius: 12px;
-  padding: 24px 12px;
+  padding: 22px 8px;
   text-align: center;
   cursor: pointer;
-  transition: .2s;
-}
-
-.version-card:active {
-  background: #00213b;
-  border-color: #00aaff;
 }
 
 .version-card h2 {
   margin: 0;
-  font-size: 27px;
   color: #00aaff;
+  font-size: clamp(20px, 2.8vw, 32px);
   text-shadow: 0 0 12px #008cff;
 }
 
 .version-card p {
-  color: #777;
-  font-size: 11px;
-  margin-bottom: 0;
+  margin: 7px 0 0;
+  color: #666;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .latest {
@@ -95,26 +115,12 @@ header {
   box-shadow: 0 0 12px #003b65;
 }
 
-.panel {
-  background: #080d13;
-  border: 1px solid #064b79;
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 25px;
-}
-
 button, select {
   width: 100%;
-  padding: 15px;
+  min-height: 48px;
+  padding: 12px;
   border-radius: 8px;
-  font-size: 15px;
-}
-
-select {
-  background: #03080e;
-  color: #fff;
-  border: 1px solid #087bc0;
-  margin-bottom: 12px;
+  font-size: clamp(12px, 1.3vw, 15px);
 }
 
 button {
@@ -123,47 +129,87 @@ button {
   border: 1px solid #00aaff;
   font-weight: bold;
   cursor: pointer;
-  transition: .2s;
-}
-
-button:active {
-  background: #00aaff;
-  box-shadow: 0 0 15px #008cff;
 }
 
 button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
+  opacity: .35;
 }
 
-.relaunch-button {
-  background: #001c30;
+select {
+  background: #03080e;
+  color: white;
+  border: 1px solid #087bc0;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.notification {
+  position: fixed;
+  bottom: 8%;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  width: 80%;
+  max-width: 450px;
+  padding: 14px;
+  background: #08131d;
   border: 1px solid #00aaff;
+  border-radius: 8px;
   color: #00c8ff;
-  box-shadow: 0 0 12px #003b65;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s;
 }
 
-.status {
-  margin-top: 25px;
-  padding: 18px;
-  background: #080d13;
-  border-left: 3px solid #008cff;
-  color: #aaa;
-  font-size: 13px;
-  overflow-wrap: anywhere;
+.notification.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.notification.error {
+  color: #ff6666;
+  border-color: #ff4545;
+}
+
+button:focus,
+select:focus,
+.version-card:focus {
+  outline: 3px solid #00c8ff;
+  outline-offset: 4px;
+  background-color: #00213b;
 }
 
 footer {
   text-align: center;
-  color: #444;
-  font-size: 11px;
-  padding: 40px 10px 20px;
+  color: #333;
+  font-size: 10px;
   letter-spacing: 2px;
 }
 
-@media (min-width: 600px) {
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
+
   .version-grid {
-    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+
+  .version-card {
+    padding: 17px 4px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .panel {
+    padding: 10px;
   }
 }
 </style>
@@ -175,92 +221,95 @@ footer {
 
 <header>
   <div class="logo">DERBY</div>
-  <div class="tagline">GAME CENTER MANAGEMENT</div>
+  <div class="tagline">GAME CENTER</div>
 </header>
 
-<!-- LAST SELECTED VERSION -->
+<!-- QUICK LAUNCH -->
 
-<div class="panel">
+<div>
   <h3 class="section-title">QUICK LAUNCH</h3>
 
   <button
-    class="relaunch-button"
+    class="relaunch"
     id="relaunchButton"
     onclick="relaunchLast()"
-    disabled
-  >
+    disabled>
     RELAUNCH LAST VERSION
   </button>
-
-  <p
-    id="lastVersion"
-    style="color:#777;text-align:center;font-size:12px;"
-  >
-    NO PREVIOUS VERSION
-  </p>
 </div>
 
-<!-- MAIN FIRMWARE SHORTCUTS -->
+<!-- FIRMWARE -->
 
-<h3 class="section-title">FIRMWARE QUICK ACCESS</h3>
+<div>
+  <h3 class="section-title">FIRMWARE</h3>
 
-<div class="version-grid">
+  <div class="version-grid">
 
-  <div class="version-card" onclick="selectVersion('9.00')">
-    <h2>9.00</h2>
-    <p>FIRMWARE</p>
+    <div class="version-card" tabindex="0"
+      role="button" onclick="selectVersion('9.00')"
+      onkeydown="activateCard(event, '9.00')">
+      <h2>9.00</h2>
+      <p>SELECT</p>
+    </div>
+
+    <div class="version-card" tabindex="0"
+      role="button" onclick="selectVersion('11.00')"
+      onkeydown="activateCard(event, '11.00')">
+      <h2>11.00</h2>
+      <p>SELECT</p>
+    </div>
+
+    <div class="version-card" tabindex="0"
+      role="button" onclick="selectVersion('12.00')"
+      onkeydown="activateCard(event, '12.00')">
+      <h2>12.00</h2>
+      <p>SELECT</p>
+    </div>
+
+    <div class="version-card latest" tabindex="0"
+      role="button" onclick="selectVersion('Latest')"
+      onkeydown="activateCard(event, 'Latest')">
+      <h2>LATEST</h2>
+      <p>SELECT</p>
+    </div>
+
   </div>
-
-  <div class="version-card" onclick="selectVersion('11.00')">
-    <h2>11.00</h2>
-    <p>FIRMWARE</p>
-  </div>
-
-  <div class="version-card" onclick="selectVersion('12.00')">
-    <h2>12.00</h2>
-    <p>FIRMWARE</p>
-  </div>
-
-  <div class="version-card latest" onclick="selectVersion('Latest')">
-    <h2>LATEST</h2>
-    <p>FIRMWARE</p>
-  </div>
-
 </div>
 
-<!-- OTHER FIRMWARE -->
+<!-- OTHER VERSIONS -->
 
 <div class="panel">
 
-  <h3 class="section-title">OTHER FIRMWARE VERSIONS</h3>
+  <h3 class="section-title">OTHER VERSIONS</h3>
 
-  <select id="firmware">
-    <option value="">SELECT FIRMWARE</option>
-  </select>
+  <div class="controls">
 
-  <button onclick="selectOther()">
-    SELECT VERSION
-  </button>
+    <select id="firmware">
+      <option value="">SELECT VERSION</option>
+    </select>
 
-</div>
+    <button onclick="selectOther()">
+      CONTINUE
+    </button>
 
-<!-- STATUS -->
+  </div>
 
-<div class="status" id="status">
-  SYSTEM READY // SELECT A FIRMWARE
 </div>
 
 <footer>
   DERBY GAME CENTER © 2026
-  <br><br>
-  OFFLINE HOST INTERFACE
 </footer>
 
 </div>
 
+<div id="notification" class="notification"></div>
+
 <script>
 
 const firmware = document.getElementById("firmware");
+const notification = document.getElementById("notification");
+
+let notificationTimer;
 
 const versions = [
   "9.03", "9.04", "9.50", "9.51", "9.60",
@@ -271,8 +320,6 @@ const versions = [
   "14.00", "14.02"
 ];
 
-// Populate firmware selector
-
 versions.forEach(version => {
   const option = document.createElement("option");
   option.value = version;
@@ -280,61 +327,69 @@ versions.forEach(version => {
   firmware.appendChild(option);
 });
 
-// Select and save firmware
+function notify(message, type = "success") {
+  clearTimeout(notificationTimer);
 
-function selectVersion(version) {
+  notification.textContent = message;
+  notification.className = "notification show";
 
-  localStorage.setItem("derbyLastVersion", version);
+  if (type === "error") {
+    notification.classList.add("error");
+  }
 
-  document.getElementById("status").textContent =
-    "SELECTED FIRMWARE: " + version +
-    " // COMPATIBILITY NOT YET VERIFIED";
-
-  updateLastVersion();
+  notificationTimer = setTimeout(() => {
+    notification.className = "notification";
+  }, 3000);
 }
 
-// Select from dropdown
+function selectVersion(version) {
+  try {
+    localStorage.setItem("derbyLastVersion", version);
+    updateLastVersion();
+    notify("Firmware " + version + " selected.");
+  } catch (error) {
+    notify("Unable to save selection.", "error");
+  }
+}
 
 function selectOther() {
-
   const version = firmware.value;
 
   if (!version) {
-    document.getElementById("status").textContent =
-      "PLEASE SELECT A FIRMWARE";
-
+    notify("Please select a version.", "error");
     return;
   }
 
   selectVersion(version);
 }
 
-// Update saved version display
-
 function updateLastVersion() {
+  let last = null;
 
-  const last = localStorage.getItem("derbyLastVersion");
-
-  document.getElementById("lastVersion").textContent =
-    last
-      ? "LAST SELECTED: " + last
-      : "NO PREVIOUS VERSION";
+  try {
+    last = localStorage.getItem("derbyLastVersion");
+  } catch (error) {}
 
   document.getElementById("relaunchButton").disabled = !last;
 }
 
-// Relaunch previously selected version
-
 function relaunchLast() {
-
   const last = localStorage.getItem("derbyLastVersion");
 
-  if (last) {
-    selectVersion(last);
+  if (!last) {
+    notify("No previous version found.", "error");
+    return;
   }
+
+  selectVersion(last);
 }
 
-// Initialize dashboard
+function activateCard(event, version) {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    selectVersion(version);
+  }
+}
 
 updateLastVersion();
 
