@@ -53,7 +53,7 @@ header {
   color: #00aaff;
   font-size: 14px;
   letter-spacing: 2px;
-  margin: 35px 0 18px;
+  margin: 20px 0 18px;
 }
 
 .version-grid {
@@ -95,7 +95,7 @@ header {
   box-shadow: 0 0 12px #003b65;
 }
 
-.other-panel {
+.panel {
   background: #080d13;
   border: 1px solid #064b79;
   border-radius: 12px;
@@ -103,7 +103,7 @@ header {
   margin-top: 25px;
 }
 
-select, button {
+button, select {
   width: 100%;
   padding: 15px;
   border-radius: 8px;
@@ -120,13 +120,27 @@ select {
 button {
   background: #007bc3;
   color: white;
-  border: none;
+  border: 1px solid #00aaff;
   font-weight: bold;
   cursor: pointer;
+  transition: .2s;
 }
 
 button:active {
   background: #00aaff;
+  box-shadow: 0 0 15px #008cff;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.relaunch-button {
+  background: #001c30;
+  border: 1px solid #00aaff;
+  color: #00c8ff;
+  box-shadow: 0 0 12px #003b65;
 }
 
 .status {
@@ -136,6 +150,7 @@ button:active {
   border-left: 3px solid #008cff;
   color: #aaa;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 footer {
@@ -163,6 +178,30 @@ footer {
   <div class="tagline">GAME CENTER MANAGEMENT</div>
 </header>
 
+<!-- LAST SELECTED VERSION -->
+
+<div class="panel">
+  <h3 class="section-title">QUICK LAUNCH</h3>
+
+  <button
+    class="relaunch-button"
+    id="relaunchButton"
+    onclick="relaunchLast()"
+    disabled
+  >
+    RELAUNCH LAST VERSION
+  </button>
+
+  <p
+    id="lastVersion"
+    style="color:#777;text-align:center;font-size:12px;"
+  >
+    NO PREVIOUS VERSION
+  </p>
+</div>
+
+<!-- MAIN FIRMWARE SHORTCUTS -->
+
 <h3 class="section-title">FIRMWARE QUICK ACCESS</h3>
 
 <div class="version-grid">
@@ -189,7 +228,9 @@ footer {
 
 </div>
 
-<div class="other-panel">
+<!-- OTHER FIRMWARE -->
+
+<div class="panel">
 
   <h3 class="section-title">OTHER FIRMWARE VERSIONS</h3>
 
@@ -202,6 +243,8 @@ footer {
   </button>
 
 </div>
+
+<!-- STATUS -->
 
 <div class="status" id="status">
   SYSTEM READY // SELECT A FIRMWARE
@@ -228,6 +271,8 @@ const versions = [
   "14.00", "14.02"
 ];
 
+// Populate firmware selector
+
 versions.forEach(version => {
   const option = document.createElement("option");
   option.value = version;
@@ -235,23 +280,63 @@ versions.forEach(version => {
   firmware.appendChild(option);
 });
 
+// Select and save firmware
+
 function selectVersion(version) {
+
+  localStorage.setItem("derbyLastVersion", version);
+
   document.getElementById("status").textContent =
     "SELECTED FIRMWARE: " + version +
     " // COMPATIBILITY NOT YET VERIFIED";
+
+  updateLastVersion();
 }
 
+// Select from dropdown
+
 function selectOther() {
+
   const version = firmware.value;
 
   if (!version) {
     document.getElementById("status").textContent =
       "PLEASE SELECT A FIRMWARE";
+
     return;
   }
 
   selectVersion(version);
 }
+
+// Update saved version display
+
+function updateLastVersion() {
+
+  const last = localStorage.getItem("derbyLastVersion");
+
+  document.getElementById("lastVersion").textContent =
+    last
+      ? "LAST SELECTED: " + last
+      : "NO PREVIOUS VERSION";
+
+  document.getElementById("relaunchButton").disabled = !last;
+}
+
+// Relaunch previously selected version
+
+function relaunchLast() {
+
+  const last = localStorage.getItem("derbyLastVersion");
+
+  if (last) {
+    selectVersion(last);
+  }
+}
+
+// Initialize dashboard
+
+updateLastVersion();
 
 </script>
 
