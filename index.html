@@ -3,396 +3,375 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DERBY GAME CENTER</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
-html, body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
-  background: #000;
-  color: #fff;
-  font-family: Arial, sans-serif;
+html,body {
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#05080c;
+    color:white;
+    font-family:Arial,sans-serif;
 }
 
 body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
 }
 
-.container {
-  width: 100%;
-  height: 100%;
-  max-width: 1250px;
-  max-height: 850px;
-  padding: 3vh 4vw;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+.app {
+    width:100%;
+    max-width:800px;
+    height:100%;
+    max-height:600px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    text-align:center;
 }
 
-header {
-  text-align: center;
-  padding: 10px;
-  border-bottom: 1px solid #073d65;
-}
+header { padding-top:20px; }
 
 .logo {
-  color: #00aaff;
-  font-size: clamp(26px, 4vw, 44px);
-  font-weight: 900;
-  letter-spacing: 5px;
-  text-shadow: 0 0 18px #008cff;
+    color:#00aaff;
+    font-size:40px;
+    font-weight:900;
+    letter-spacing:5px;
 }
 
-.tagline {
-  color: #666;
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-top: 7px;
+.subtitle {
+    color:#8294a5;
+    font-size:11px;
+    letter-spacing:4px;
+    margin-top:7px;
 }
 
-.section-title {
-  color: #00aaff;
-  font-size: clamp(11px, 1.3vw, 15px);
-  letter-spacing: 3px;
-  margin: 12px 0;
+.status {
+    background:#101923;
+    border:1px solid #18364a;
+    border-radius:12px;
+    padding:18px;
 }
 
-.panel {
-  background: #080d13;
-  border: 1px solid #064b79;
-  border-radius: 12px;
-  padding: 14px;
+.label {
+    color:#8294a5;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:10px;
 }
 
-.relaunch {
-  background: #001c30;
-  color: #00c8ff;
-  border: 1px solid #00aaff;
-  box-shadow: 0 0 12px #003b65;
+.firmware {
+    font-size:27px;
+    font-weight:bold;
+    color:#35c5ff;
 }
 
-.version-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+.host {
+    color:#8294a5;
+    font-size:12px;
+    margin-top:8px;
 }
 
-.version-card {
-  background: #080d13;
-  border: 1px solid #064b79;
-  border-radius: 12px;
-  padding: 22px 8px;
-  text-align: center;
-  cursor: pointer;
+.goldhen {
+    width:100%;
+    min-height:125px;
+    background:#102333;
+    border:2px solid #00aaff;
+    border-radius:14px;
+    color:#35c5ff;
+    font-size:36px;
+    font-weight:900;
+    letter-spacing:3px;
+    cursor:pointer;
 }
 
-.version-card h2 {
-  margin: 0;
-  color: #00aaff;
-  font-size: clamp(20px, 2.8vw, 32px);
-  text-shadow: 0 0 12px #008cff;
+.goldhen small {
+    display:block;
+    font-size:11px;
+    color:#8294a5;
+    margin-top:10px;
+    letter-spacing:2px;
 }
 
-.version-card p {
-  margin: 7px 0 0;
-  color: #666;
-  font-size: 10px;
-  letter-spacing: 2px;
+.goldhen:focus,
+.goldhen:active {
+    outline:3px solid white;
+    outline-offset:3px;
 }
 
-.latest {
-  border-color: #008cff;
-  box-shadow: 0 0 12px #003b65;
+.settings {
+    background:#101923;
+    border:1px solid #18364a;
+    border-radius:12px;
+    padding:18px;
+    text-align:left;
 }
 
-button, select {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: clamp(12px, 1.3vw, 15px);
+.check {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-weight:bold;
+    font-size:15px;
 }
 
-button {
-  background: #007bc3;
-  color: white;
-  border: 1px solid #00aaff;
-  font-weight: bold;
-  cursor: pointer;
+.check input {
+    width:24px;
+    height:24px;
+    accent-color:#00aaff;
 }
 
-button:disabled {
-  opacity: .35;
-}
-
-select {
-  background: #03080e;
-  color: white;
-  border: 1px solid #087bc0;
-}
-
-.controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.notification {
-  position: fixed;
-  bottom: 8%;
-  left: 50%;
-  transform: translate(-50%, 20px);
-  width: 80%;
-  max-width: 450px;
-  padding: 14px;
-  background: #08131d;
-  border: 1px solid #00aaff;
-  border-radius: 8px;
-  color: #00c8ff;
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: .2s;
-}
-
-.notification.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-.notification.error {
-  color: #ff6666;
-  border-color: #ff4545;
-}
-
-button:focus,
-select:focus,
-.version-card:focus {
-  outline: 3px solid #00c8ff;
-  outline-offset: 4px;
-  background-color: #00213b;
+.description {
+    margin:8px 0 0 38px;
+    color:#8294a5;
+    font-size:11px;
 }
 
 footer {
-  text-align: center;
-  color: #333;
-  font-size: 10px;
-  letter-spacing: 2px;
+    color:#526575;
+    font-size:10px;
+    letter-spacing:2px;
+    padding-bottom:10px;
 }
 
-@media (max-width: 600px) {
-  .container {
-    padding: 12px;
-  }
-
-  .version-grid {
-    gap: 7px;
-  }
-
-  .version-card {
-    padding: 17px 4px;
-  }
-
-  .controls {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .panel {
-    padding: 10px;
-  }
+#notice {
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#102b3c;
+    border:1px solid #00aaff;
+    border-radius:8px;
+    padding:12px 20px;
+    font-size:13px;
+    opacity:0;
+    pointer-events:none;
 }
+
+#notice.show { opacity:1; }
 </style>
 </head>
 
 <body>
-
-<div class="container">
+<main class="app">
 
 <header>
-  <div class="logo">DERBY</div>
-  <div class="tagline">GAME CENTER</div>
+    <div class="logo">DERBY</div>
+    <div class="subtitle">GAME CENTER</div>
 </header>
 
-<!-- QUICK LAUNCH -->
+<section class="status">
+    <div class="label">CONSOLE FIRMWARE</div>
+    <div class="firmware" id="firmware">DETECTING...</div>
+    <div class="host" id="host">Checking compatibility</div>
+</section>
 
-<div>
-  <h3 class="section-title">QUICK LAUNCH</h3>
-
-  <button
-    class="relaunch"
-    id="relaunchButton"
-    onclick="relaunchLast()"
-    disabled>
-    RELAUNCH LAST VERSION
-  </button>
-</div>
-
-<!-- FIRMWARE -->
-
-<div>
-  <h3 class="section-title">FIRMWARE</h3>
-
-  <div class="version-grid">
-
-    <div class="version-card" tabindex="0"
-      role="button" onclick="selectVersion('9.00')"
-      onkeydown="activateCard(event, '9.00')">
-      <h2>9.00</h2>
-      <p>SELECT</p>
-    </div>
-
-    <div class="version-card" tabindex="0"
-      role="button" onclick="selectVersion('11.00')"
-      onkeydown="activateCard(event, '11.00')">
-      <h2>11.00</h2>
-      <p>SELECT</p>
-    </div>
-
-    <div class="version-card" tabindex="0"
-      role="button" onclick="selectVersion('12.00')"
-      onkeydown="activateCard(event, '12.00')">
-      <h2>12.00</h2>
-      <p>SELECT</p>
-    </div>
-
-    <div class="version-card latest" tabindex="0"
-      role="button" onclick="selectVersion('Latest')"
-      onkeydown="activateCard(event, 'Latest')">
-      <h2>LATEST</h2>
-      <p>SELECT</p>
-    </div>
-
-  </div>
-</div>
-
-<!-- OTHER VERSIONS -->
-
-<div class="panel">
-
-  <h3 class="section-title">OTHER VERSIONS</h3>
-
-  <div class="controls">
-
-    <select id="firmware">
-      <option value="">SELECT VERSION</option>
-    </select>
-
-    <button onclick="selectOther()">
-      CONTINUE
+<section>
+    <button class="goldhen" id="launch">
+        GOLDHEN
+        <small>ONE CLICK LAUNCH</small>
     </button>
+</section>
 
-  </div>
+<section class="settings">
+    <label class="check">
+        <input type="checkbox" id="auto">
+        AUTO LAUNCH GOLDHEN
+    </label>
+    <div class="description">
+        Automatically open the matching host when DERBY starts.
+    </div>
+</section>
 
-</div>
+<footer>DERBY GAME CENTER</footer>
+</main>
 
-<footer>
-  DERBY GAME CENTER © 2026
-</footer>
-
-</div>
-
-<div id="notification" class="notification"></div>
+<div id="notice"></div>
 
 <script>
+"use strict";
 
-const firmware = document.getElementById("firmware");
-const notification = document.getElementById("notification");
+/*
+ * Firmware router for the PSX8 host layout.
+ * This only routes to existing host pages.
+ * It does not contain exploit code or payload binaries.
+ */
 
-let notificationTimer;
+const HOST_ROOT =
+"https://psx8.github.io/";
 
-const versions = [
-  "9.03", "9.04", "9.50", "9.51", "9.60",
-  "10.00", "10.01", "10.50", "10.70", "10.71",
-  "11.02", "11.50", "11.52",
-  "12.02", "12.50", "12.52",
-  "13.00", "13.02", "13.04",
-  "14.00", "14.02"
+const routes = [
+    {
+        min:5.05,
+        max:5.05,
+        path:"505/index.html",
+        name:"GoldHEN 5.05"
+    },
+    {
+        min:6.72,
+        max:6.72,
+        path:"672/index.html",
+        name:"GoldHEN 6.72"
+    },
+    {
+        min:7.00,
+        max:8.52,
+        path:"700/version-selector.html",
+        name:"GoldHEN 7.xx - 8.52"
+    },
+    {
+        min:9.00,
+        max:9.60,
+        path:"900/version-selector.html",
+        name:"GoldHEN 9.xx"
+    },
+    {
+        min:6.00,
+        max:11.02,
+        path:"css/version-selector.html",
+        name:"GoldHEN CSSFontFace host"
+    },
+    {
+        min:11.00,
+        max:13.00,
+        path:"1300/index.html",
+        name:"GoldHEN 11.xx - 13.00"
+    },
+    {
+        min:13.02,
+        max:13.52,
+        path:"1352/index.html",
+        name:"GoldHEN 13.02 - 13.52"
+    },
+    {
+        min:14.00,
+        max:14.02,
+        path:"1400/index.html",
+        name:"GoldHEN 14.xx"
+    }
 ];
 
-versions.forEach(version => {
-  const option = document.createElement("option");
-  option.value = version;
-  option.textContent = version;
-  firmware.appendChild(option);
+const firmwareElement =
+document.getElementById("firmware");
+
+const hostElement =
+document.getElementById("host");
+
+const launchButton =
+document.getElementById("launch");
+
+const autoCheckbox =
+document.getElementById("auto");
+
+const notice =
+document.getElementById("notice");
+
+let detectedFirmware = null;
+let selectedRoute = null;
+
+function notify(message) {
+    notice.textContent = message;
+    notice.classList.add("show");
+
+    setTimeout(() => {
+        notice.classList.remove("show");
+    },2500);
+}
+
+/*
+ * PS4 browser user agent commonly exposes
+ * its system version as a Version/... token.
+ */
+
+function detectFirmware() {
+    const ua = navigator.userAgent;
+
+    const match = ua.match(
+        /PlayStation 4[^]*?Version\/(\d+\.\d+)/
+    );
+
+    if (!match) {
+        firmwareElement.textContent = "UNKNOWN";
+        hostElement.textContent =
+            "Open DERBY in the PS4 browser";
+        launchButton.disabled = true;
+        launchButton.style.opacity = "0.5";
+        return false;
+    }
+
+    detectedFirmware = parseFloat(match[1]);
+
+    firmwareElement.textContent =
+        detectedFirmware.toFixed(2);
+
+    selectedRoute = routes.find(route =>
+        detectedFirmware >= route.min &&
+        detectedFirmware <= route.max
+    );
+
+    if (!selectedRoute) {
+        hostElement.textContent =
+            "Firmware not supported by this router";
+
+        launchButton.disabled = true;
+        launchButton.style.opacity = "0.5";
+        return false;
+    }
+
+    hostElement.textContent =
+        selectedRoute.name;
+
+    launchButton.disabled = false;
+    launchButton.style.opacity = "1";
+
+    return true;
+}
+
+function launchGoldHEN() {
+    if (!selectedRoute) {
+        notify("No compatible host found");
+        return;
+    }
+
+    const destination =
+        HOST_ROOT + selectedRoute.path;
+
+    window.location.href = destination;
+}
+
+autoCheckbox.checked =
+    localStorage.getItem("derby_auto") === "true";
+
+autoCheckbox.addEventListener("change", () => {
+    localStorage.setItem(
+        "derby_auto",
+        autoCheckbox.checked
+    );
+
+    notify(
+        autoCheckbox.checked
+        ? "Auto launch enabled"
+        : "Auto launch disabled"
+    );
 });
 
-function notify(message, type = "success") {
-  clearTimeout(notificationTimer);
+launchButton.addEventListener(
+    "click",
+    launchGoldHEN
+);
 
-  notification.textContent = message;
-  notification.className = "notification show";
+const compatible = detectFirmware();
 
-  if (type === "error") {
-    notification.classList.add("error");
-  }
-
-  notificationTimer = setTimeout(() => {
-    notification.className = "notification";
-  }, 3000);
+if (compatible && autoCheckbox.checked) {
+    setTimeout(launchGoldHEN,1500);
 }
-
-function selectVersion(version) {
-  try {
-    localStorage.setItem("derbyLastVersion", version);
-    updateLastVersion();
-    notify("Firmware " + version + " selected.");
-  } catch (error) {
-    notify("Unable to save selection.", "error");
-  }
-}
-
-function selectOther() {
-  const version = firmware.value;
-
-  if (!version) {
-    notify("Please select a version.", "error");
-    return;
-  }
-
-  selectVersion(version);
-}
-
-function updateLastVersion() {
-  let last = null;
-
-  try {
-    last = localStorage.getItem("derbyLastVersion");
-  } catch (error) {}
-
-  document.getElementById("relaunchButton").disabled = !last;
-}
-
-function relaunchLast() {
-  const last = localStorage.getItem("derbyLastVersion");
-
-  if (!last) {
-    notify("No previous version found.", "error");
-    return;
-  }
-
-  selectVersion(last);
-}
-
-function activateCard(event, version) {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    selectVersion(version);
-  }
-}
-
-updateLastVersion();
-
 </script>
 
 </body>
