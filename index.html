@@ -2,125 +2,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101014">
-  <title>RezaHEN | PS4 Offline Host</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
 
-    body {
-      margin: 0;
-      padding: 30px 18px;
-      background: #101014;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
+<title>DERBY GAME CENTER</title>
 
-    header {
-      margin: 35px 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    h1 {
-      font-size: 38px;
-      color: #e8b44a;
-      letter-spacing: 2px;
-    }
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
 
-    .subtitle {
-      color: #999;
-    }
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px 18px;
+}
 
-    .panel {
-      max-width: 480px;
-      margin: 25px auto;
-      padding: 25px;
-      background: #1c1c24;
-      border: 1px solid #333;
-      border-radius: 14px;
-    }
+header {
+  text-align: center;
+  padding: 35px 10px;
+  border-bottom: 1px solid #073d65;
+}
 
-    select, button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 15px;
-      border: 0;
-      border-radius: 8px;
-      font-size: 16px;
-    }
+.logo {
+  color: #00aaff;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px #008cff;
+}
 
-    select {
-      background: #292932;
-      color: white;
-    }
+.tagline {
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 10px;
+}
 
-    button {
-      background: #e8b44a;
-      color: #111;
-      font-weight: bold;
-    }
+.section-title {
+  color: #00aaff;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin: 35px 0 18px;
+}
 
-    #status {
-      margin-top: 20px;
-      color: #aaa;
-    }
+.version-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
 
-    footer {
-      margin-top: 50px;
-      color: #666;
-      font-size: 12px;
-    }
-  </style>
+.version-card {
+  background: #080d13;
+  border: 1px solid #064b79;
+  border-radius: 12px;
+  padding: 24px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.version-card:active {
+  background: #00213b;
+  border-color: #00aaff;
+}
+
+.version-card h2 {
+  margin: 0;
+  font-size: 27px;
+  color: #00aaff;
+  text-shadow: 0 0 12px #008cff;
+}
+
+.version-card p {
+  color: #777;
+  font-size: 11px;
+  margin-bottom: 0;
+}
+
+.latest {
+  border-color: #008cff;
+  box-shadow: 0 0 12px #003b65;
+}
+
+.other-panel {
+  background: #080d13;
+  border: 1px solid #064b79;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 25px;
+}
+
+select, button {
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+select {
+  background: #03080e;
+  color: #fff;
+  border: 1px solid #087bc0;
+  margin-bottom: 12px;
+}
+
+button {
+  background: #007bc3;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  background: #00aaff;
+}
+
+.status {
+  margin-top: 25px;
+  padding: 18px;
+  background: #080d13;
+  border-left: 3px solid #008cff;
+  color: #aaa;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #444;
+  font-size: 11px;
+  padding: 40px 10px 20px;
+  letter-spacing: 2px;
+}
+
+@media (min-width: 600px) {
+  .version-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+</style>
 </head>
+
 <body>
 
+<div class="container">
+
 <header>
-  <h1>RezaHEN</h1>
-  <p class="subtitle">PS4 Offline Host</p>
+  <div class="logo">DERBY</div>
+  <div class="tagline">GAME CENTER MANAGEMENT</div>
 </header>
 
-<div class="panel">
-  <h2>Firmware Selection</h2>
+<h3 class="section-title">FIRMWARE QUICK ACCESS</h3>
+
+<div class="version-grid">
+
+  <div class="version-card" onclick="selectVersion('9.00')">
+    <h2>9.00</h2>
+    <p>FIRMWARE</p>
+  </div>
+
+  <div class="version-card" onclick="selectVersion('11.00')">
+    <h2>11.00</h2>
+    <p>FIRMWARE</p>
+  </div>
+
+  <div class="version-card" onclick="selectVersion('12.00')">
+    <h2>12.00</h2>
+    <p>FIRMWARE</p>
+  </div>
+
+  <div class="version-card latest" onclick="selectVersion('Latest')">
+    <h2>LATEST</h2>
+    <p>FIRMWARE</p>
+  </div>
+
+</div>
+
+<div class="other-panel">
+
+  <h3 class="section-title">OTHER FIRMWARE VERSIONS</h3>
 
   <select id="firmware">
-    <option value="">Select firmware</option>
+    <option value="">SELECT FIRMWARE</option>
   </select>
 
-  <button onclick="selectFirmware()">
-    Continue
+  <button onclick="selectOther()">
+    SELECT VERSION
   </button>
 
-  <p id="status">Host interface ready.</p>
+</div>
+
+<div class="status" id="status">
+  SYSTEM READY // SELECT A FIRMWARE
 </div>
 
 <footer>
-  REZAHEN PROJECT · 2026
+  DERBY GAME CENTER © 2026
+  <br><br>
+  OFFLINE HOST INTERFACE
 </footer>
 
+</div>
+
 <script>
-  const firmware = document.getElementById("firmware");
 
-  for (let version = 9; version <= 14; version++) {
-    for (const minor of [0, 2, 5]) {
-      const value = `${version}.${minor.toString().padStart(2, "0")}`;
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      firmware.appendChild(option);
-    }
-  }
+const firmware = document.getElementById("firmware");
 
-  function selectFirmware() {
-    const selected = firmware.value;
+const versions = [
+  "9.03", "9.04", "9.50", "9.51", "9.60",
+  "10.00", "10.01", "10.50", "10.70", "10.71",
+  "11.02", "11.50", "11.52",
+  "12.02", "12.50", "12.52",
+  "13.00", "13.02", "13.04",
+  "14.00", "14.02"
+];
 
+versions.forEach(version => {
+  const option = document.createElement("option");
+  option.value = version;
+  option.textContent = version;
+  firmware.appendChild(option);
+});
+
+function selectVersion(version) {
+  document.getElementById("status").textContent =
+    "SELECTED FIRMWARE: " + version +
+    " // COMPATIBILITY NOT YET VERIFIED";
+}
+
+function selectOther() {
+  const version = firmware.value;
+
+  if (!version) {
     document.getElementById("status").textContent =
-      selected
-        ? `Firmware ${selected} selected. Compatibility not yet verified.`
-        : "Please select a firmware.";
+      "PLEASE SELECT A FIRMWARE";
+    return;
   }
+
+  selectVersion(version);
+}
+
 </script>
 
 </body>
